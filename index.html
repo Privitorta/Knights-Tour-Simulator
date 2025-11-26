@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knight's Tour Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start p-4 overflow-y-auto">
+
+    <div class="w-full max-w-5xl flex flex-col lg:flex-row gap-8 items-start py-4 lg:h-[90vh]">
+        
+        <div class="w-full lg:w-1/3 flex flex-col gap-6 lg:h-full lg:overflow-y-auto">
+            <div>
+                <h1 class="text-2xl font-semibold tracking-tight text-white mb-2">Knight's Tour</h1>
+                <p class="text-zinc-400 text-sm">
+                    Generate and visualize a Knight's Tour on a chessboard. Use the controls below to navigate through the knight's path.
+                </p>
+            </div>
+
+            <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-4 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-zinc-300">Moves: <span id="move-counter">0</span>/64</span>
+                    <button onclick="tour()" class="text-xs bg-zinc-800 hover:bg-zinc-700 text-white px-3 py-1 rounded transition">
+                        Generate New
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="reset()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 p-2 rounded flex justify-center items-center transition" title="Reset to Start">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+                    </button>
+                    <button onclick="prev()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 p-2 rounded flex justify-center items-center transition" title="Previous">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button id="play-btn" onclick="play()" class="bg-yellow-400 hover:bg-yellow-500 text-white p-2 rounded flex justify-center items-center transition" title="Play/Pause">
+                        <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <svg id="pause-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    </button>
+                    <button onclick="next()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 p-2 rounded flex justify-center items-center transition" title="Next">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+                <p class="text-zinc-400 text-sm">
+                    Status: <span id="status-text" class="text-yellow-400 font-mono"> </span>
+                </p>
+            </div>
+
+            <div class="flex-grow flex flex-col min-h-0 max-h-[300px] lg:max-h-none bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+                <div class="px-4 py-3 border-b border-zinc-800 bg-zinc-900/50">
+                    <h2 class="text-xs uppercase tracking-wider font-semibold text-zinc-500">Move History</h2>
+                </div>
+                <div class="overflow-y-auto flex-grow p-0" id="move-list-container">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-zinc-500 bg-zinc-900 sticky top-0 z-10 shadow-sm">
+                            <tr>
+                                <th class="px-4 py-2 font-medium">#</th>
+                                <th class="px-4 py-2 font-medium">Coordinate</th>
+                                <th class="px-4 py-2 font-medium">Notation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="move-table-body" class="text-zinc-300">
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-2/3 flex items-center justify-center lg:h-full bg-zinc-900/30 rounded-xl border border-zinc-800/50 p-4 sm:p-6">
+            <div id="board" class="board-grid shadow-2xl">
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>run();</script>
+</body>
+</html>
