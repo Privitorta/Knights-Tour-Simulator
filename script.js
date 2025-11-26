@@ -22,6 +22,11 @@ function validate(x, y, visited) { // returns valid knight moves from (x, y)
     );
 }
 
+// for a closed tour, you must check if last move can reach first move
+/* function validate(last.x, last.y, visited).some(
+    m => m.x === first.x && m.y === first.y
+) */
+
 function degree(x, y, visited) { // returns number of valid moves from (x, y)
     return validate(x, y, visited).length;
 }
@@ -73,6 +78,17 @@ function tour() { // generates a new knight's tour
                 currentTour = path;
                 success = true;
             }
+            // closed tour
+        /*  if (path.length === 64) {
+                const first = path[0];
+                const last = path[63];
+                const closingMoves = validate(last.x, last.y, visited);
+                const closed = closingMoves.some(m => m.x === first.x && m.y === first.y);
+                if (closed) {
+                    currentTour = path;
+                    success = true;
+                }
+            } */
         }
 
         if (success) {
